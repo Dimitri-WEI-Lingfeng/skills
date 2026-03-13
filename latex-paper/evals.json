@@ -1,0 +1,110 @@
+{
+  "evals": [
+    {
+      "name": "create_basic_paper",
+      "description": "Create a basic LaTeX paper with standard structure",
+      "prompt": "用 LaTeX 写一篇关于机器学习的简短论文，包含摘要、引言和结论三个部分",
+      "expected_outputs": [
+        {
+          "type": "file_exists",
+          "path": "*.tex"
+        },
+        {
+          "type": "file_contains",
+          "path": "*.tex",
+          "content": "\\documentclass"
+        },
+        {
+          "type": "file_contains",
+          "path": "*.tex",
+          "content": "\\begin{abstract}"
+        },
+        {
+          "type": "file_contains",
+          "path": "*.tex",
+          "content": "\\section{Introduction}"
+        },
+        {
+          "type": "file_contains",
+          "path": "*.tex",
+          "content": "\\section{Conclusion}"
+        }
+      ]
+    },
+    {
+      "name": "create_paper_with_bibliography",
+      "description": "Create a paper with bibliography support",
+      "prompt": "创建一篇 IEEE 格式的 LaTeX 论文，需要包含参考文献",
+      "expected_outputs": [
+        {
+          "type": "file_exists",
+          "path": "*.tex"
+        },
+        {
+          "type": "file_exists",
+          "path": "*.bib"
+        },
+        {
+          "type": "file_contains",
+          "path": "*.tex",
+          "content": "\\bibliography"
+        },
+        {
+          "type": "file_contains",
+          "path": "*.tex",
+          "content": "IEEEtran"
+        }
+      ]
+    },
+    {
+      "name": "compile_to_pdf",
+      "description": "Compile LaTeX document to PDF using MacTeX",
+      "prompt": "用 LaTeX 写一篇简单的技术报告并编译成 PDF",
+      "expected_outputs": [
+        {
+          "type": "file_exists",
+          "path": "*.tex"
+        },
+        {
+          "type": "file_exists",
+          "path": "*.pdf"
+        },
+        {
+          "type": "bash_command_success",
+          "command": "pdflatex"
+        }
+      ]
+    },
+    {
+      "name": "long_document_chunked",
+      "description": "Create a long document using chunked writing strategy",
+      "prompt": "用 LaTeX 写一篇完整的学术论文，包含：摘要、引言、相关工作、方法论、实验结果、讨论、结论七个部分，每个部分都要有实质内容",
+      "expected_outputs": [
+        {
+          "type": "file_exists",
+          "path": "*.tex"
+        },
+        {
+          "type": "file_contains",
+          "path": "*.tex",
+          "content": "\\section{Related Work}"
+        },
+        {
+          "type": "file_contains",
+          "path": "*.tex",
+          "content": "\\section{Methodology}"
+        },
+        {
+          "type": "file_contains",
+          "path": "*.tex",
+          "content": "\\section{Results}"
+        },
+        {
+          "type": "file_contains",
+          "path": "*.tex",
+          "content": "\\section{Discussion}"
+        }
+      ]
+    }
+  ]
+}
